@@ -1,0 +1,2 @@
+package com.virtualevent.platform.dto; import com.virtualevent.platform.model.EventType; import jakarta.validation.constraints.*; import java.time.*;
+public record EventRequest(@NotBlank @Size(min=3,max=100) String title,@NotBlank @Size(min=10,max=2000) String description,@NotNull EventType type,@NotNull @Future LocalDateTime dateTime,@NotBlank @Size(min=2,max=100) String organizerName,@NotBlank @Size(max=500) @Pattern(regexp="^https?://.+$",message="Event link must start with http:// or https://") String eventLink,@Size(max=50) String timeZone) {}

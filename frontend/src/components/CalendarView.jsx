@@ -1,0 +1,2 @@
+import React from 'react'; import Calendar from 'react-calendar'; import 'react-calendar/dist/Calendar.css';
+export default function CalendarView({events}){const days=new Set(events.map(e=>new Date(e.dateTime).toDateString()));return <div className="panel calendar"><h2>Event Calendar</h2><Calendar tileClassName={({date})=>days.has(date.toDateString())?'event-day':null}/><div className="calendar-list">{events.slice(0,5).map(e=><div key={e.id}><b>{new Date(e.dateTime).toLocaleDateString()}</b> — {e.title}</div>)}</div></div>}

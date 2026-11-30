@@ -1,0 +1,1 @@
+package com.virtualevent.platform.dto; import jakarta.validation.constraints.*; public record BoothRequest(@NotBlank @Size(min=2,max=120) String name,@Size(max=1000) String description,@Pattern(regexp="^$|https?://.+$",message="Logo URL must be http(s)") String logoUrl,@Pattern(regexp="^$|https?://.+$",message="Website URL must be http(s)") String websiteUrl) {}

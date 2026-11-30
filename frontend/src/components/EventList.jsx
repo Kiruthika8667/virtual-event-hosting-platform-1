@@ -1,0 +1,2 @@
+import React from 'react'; import EventCard from './EventCard';
+export default function EventList({events,onRSVP,onPublish,user,onViewEvent}){if(!events.length)return <div className="empty">No events found. Create your first event or check again after the backend is running.</div>;return <div className="event-grid">{events.map(e=><EventCard key={e.id} event={e} onRSVP={onRSVP} onPublish={onPublish} user={user} onViewEvent={onViewEvent}/>)}</div>}

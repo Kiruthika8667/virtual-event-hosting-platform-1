@@ -1,0 +1,2 @@
+package com.virtualevent.platform.repository; import com.virtualevent.platform.model.NetworkingConnection; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*;
+public interface NetworkingRepository extends JpaRepository<NetworkingConnection,Long>{ List<NetworkingConnection> findByRequesterIdOrReceiverId(Long a,Long b); boolean existsByRequesterIdAndReceiverIdAndEventId(Long a,Long b,Long e); }

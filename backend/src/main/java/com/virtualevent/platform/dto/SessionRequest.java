@@ -1,0 +1,2 @@
+package com.virtualevent.platform.dto; import com.virtualevent.platform.model.SessionType; import jakarta.validation.constraints.*; import java.time.LocalDateTime;
+public record SessionRequest(@NotBlank @Size(min=3,max=120) String title,@Size(max=1500) String description,@NotNull SessionType type,@NotNull @Future LocalDateTime startTime,@NotNull LocalDateTime endTime,@NotBlank String speakerName,@Size(max=100) String moderatorName) {}

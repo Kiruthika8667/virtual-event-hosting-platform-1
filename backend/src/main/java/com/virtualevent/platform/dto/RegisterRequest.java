@@ -1,0 +1,2 @@
+package com.virtualevent.platform.dto; import com.virtualevent.platform.model.Role; import jakarta.validation.constraints.*;
+public record RegisterRequest(@NotBlank @Size(min=2,max=80) String name,@NotBlank @Email String email,@NotBlank @Size(min=8,max=72) @Pattern(regexp="^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[^A-Za-z\\d]).+$",message="Password must contain upper, lower, digit and special character") String password, Role role) {}
